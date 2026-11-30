@@ -1,0 +1,11 @@
+{
+  "name": "Takes Credit",
+  "short_name": "Takes Credit",
+  "description": "Offline-first voice billing and khata ledger",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f4ee",
+  "theme_color": "#174b3a",
+  "icons": [{"src":"/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

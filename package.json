@@ -1,0 +1,8 @@
+{
+  "name": "takes-credit-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node --test", "build": "vite build", "start": "vite --host 0.0.0.0"},
+  "devDependencies": {"vite": "^6.0.0"}
+}
