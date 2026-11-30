@@ -18,7 +18,9 @@ The app caches its shell with a service worker and stores the catalog, customer 
 
 ## Speech and transcription
 
-Push to Talk is explicit; no microphone starts automatically. Browser Speech Recognition is the fallback, with typed item notes always available. The PWA includes an optional Whisper Flow bridge seam: if the host runtime injects `window.whisperFlowMCP.transcribe(audioBlob, { language })`, Push to Talk records audio and submits it to that adapter. No Whisper Flow MCP connector/service is bundled in this standalone prototype. Configure that bridge and consent/privacy controls before production deployment. Catalog OCR can use a host-provided `window.ocrEngine.recognize(file)` adapter; Dhaba thermal printing can use `window.thermalPrinter.print(bill, items)` with browser print as fallback. Confidence below 0.75 and unmatched products are marked for review.
+Push to Talk uses the browser's on-device Web Speech recognition mode only (`processLocally = true`). It does not send recorded audio to Wispr Flow or a cloud transcription API and never silently falls back to remote recognition. Supported browsers may download a language pack on first use; after that, recognition runs locally. Browser support and available language packs vary. If on-device recognition or the selected language is unavailable, the app explains this and keeps typed notes available. Microphone permission is requested only after the user taps the microphone. Confidence below 0.75 and unmatched products are marked for review.
+
+Catalog OCR can use a host-provided `window.ocrEngine.recognize(file)` adapter; Dhaba thermal printing can use `window.thermalPrinter.print(bill, items)` with browser print as fallback. The sync queue supports `window.takesCreditSync.send({ table, ...record })`; it is separate from voice recognition.
 
 The parser uses deterministic local aliases, common Indian fractions, gram/milliliter/dozen conversions, and price-first math. Unit prices in the catalog are per base unit; for example, a spoken ₹50 of oil at ₹180/liter computes 0.278 liters and retains ₹50 as the line total.
 
